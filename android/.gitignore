@@ -1,0 +1,9 @@
+assets/
+classes/
+dex/
+node_modules/
+*.jar
+*.apk
+*.zip
+*.p12
+key.local
