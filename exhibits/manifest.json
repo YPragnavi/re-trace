@@ -1,0 +1,15 @@
+{
+  "classification": "Synthetic teaching fixtures only",
+  "references": {
+    "collection.txt": "ce8535e8c3ee47b6097bd496fc65100fc60f7fd7b680956f7ce82f15a9ea3301",
+    "prior.json": "e4990f2a09cf233375dbc2de939b3a2714318bde6ca8f468ddde514f540ce904",
+    "original.txt": "5651ed1f6d169ed4e4a804d97987e226ff19273d60894b95e0db05c11aa2d02b",
+    "english.txt": "7c70156edf345a01fc68920a11e6f2e66db8b486e443ab158a0c5ed0fa4b35d6",
+    "telugu.txt": "cc7d0231e9f03bdab18ad5509f12ea7fe71643748318f3d48720b2ec1ec65da0",
+    "parent.txt": "7ff044424222e002a401aa6668c4f3c5aff8be2f2b49a53b53b9e0cac27affea",
+    "child.txt": "56f8366d48276c38c268c65ea6cb52d5b49ce7125458256ee12f04af0e0708eb"
+  },
+  "parents": {
+    "child.txt": "parent.txt"
+  }
+}
