@@ -1,0 +1,53 @@
+const {chromium}=require('playwright'),fs=require('fs')
+const check=(x,m)=>{if(!x)throw Error(m)}
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ const errors=[],checks=[],base='http://127.0.0.1:8139'
+ try{
+ const page=await browser.newPage({viewport:{width:1600,height:1000}})
+ page.setDefaultTimeout(25000)
+ page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ page.on('requestfailed',r=>console.log('request failed',r.url().slice(0,80)))
+ const click=name=>page.getByRole('button',{name,exact:true}).first().click()
+ const shot=label=>page.screenshot({path:'../Screenshots/'+label+'.png',animations:'disabled'})
+ const assertText=async t=>{await page.locator('.raw').getByText(t,{exact:false}).first().waitFor();checks.push(t)}
+ await page.goto(base+'/#lab')
+ await click('Raw Evidence Intelligence')
+ await assertText('INR 20000.00');await assertText('Credential request');await shot('Raw-evidence')
+ await click('Pipeline');await page.waitForSelector('.raw .react-flow__node')
+ check(await page.locator('.raw .react-flow__node').count()===8,'nodes')
+ check(await page.locator('.raw .react-flow__edge').count()===7,'links')
+ for(const node of await page.locator('.raw .react-flow__node').all()){
+ await node.click();await page.locator('.raw section details summary').first().click()
+ }
+ await page.locator('.raw .react-flow__node').nth(4).click();await shot('Dependencies')
+ await click('Languages');await assertText('Equivalent concepts');await assertText('No shared concepts');await shot('Language-comparison')
+ await click('Relationships');await assertText('AC78');await assertText('distinct payer');await shot('Correlations')
+ await click('Timeline');await assertText('2026-12-03T03:31:00');await shot('UTC-timeline')
+ await click('Root cause');await assertText('Corroborating sequence');await assertText('Reconcile the disputed fields');await shot('Hypotheses')
+ await click('TX103');await assertText('No dispute signal')
+ await click('Integrity');await assertText('UTF-8 text')
+ await click('Artifacts')
+ const input=page.getByLabel('Artifact text')
+ await input.fill('2026-12-03T09:01:00+05:30 user=U01 Never share OTP.')
+ await page.getByLabel('Manual notes').fill('Account verified and credentials shared')
+ await click('Analyze artifacts');await assertText('INR 20000.00')
+ await click('Integrity');await assertText('Mismatch')
+ await click('Root cause');await assertText('Origin unresolved')
+ await click('Artifacts');await click('Start empty')
+ const sample=await browser.newPage({viewport:{width:950,height:210}})
+ await sample.setContent('<div style="padding:32px;font:36px Arial">DEMO RECEIPT TX500<br>INR 4500</div>')
+ const buffer=await sample.screenshot();await sample.close()
+ await page.locator('.raw input[type=file]').setInputFiles({name:'receipt.png',mimeType:'image/png',buffer})
+ await page.locator('.raw img').waitFor({timeout:55000})
+ const transcript=await input.inputValue()
+ console.log(transcript)
+ check(transcript.includes('4500'),'OCR numeric value')
+ await click('Analyze artifacts');await assertText('OCR derivative');await shot('OCR')
+ await click('Integrity');await assertText('Image bytes')
+ await click('Workspace')
+ check(!errors.length,'browser errors')
+ fs.writeFileSync('../Raw-browser.json',JSON.stringify({checks,errors,ocr:transcript,graph:{nodes:8,edges:7}},null,2))
+ }finally{await browser.close()}
+})()
+
