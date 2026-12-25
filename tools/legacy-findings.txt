@@ -1,0 +1,36 @@
+Extracts tokens and sums by transaction ID. Duplicate conflicting amounts need manual reconciliation.
+Parses authorized arrows and shared destinations. Cannot infer culpability.
+Merchant exception is phrase-driven. Invoice independence is unverified.
+Joint-report grammar assumes one transaction and one amount.
+Sorts clock strings and detects missing recipient. No date or zone.
+Unknown notice time retained. Clocks assumed comparable.
+New recipient parsed. Supplemental history only.
+Uses supplied consent phrase. No statement is ingested.
+Literal intersection of template, domain and account. Cannot establish independence.
+Template intersection is not operator identity.
+Receipt request depends on the narrative phrase. No account is invented.
+Uses a shared-hosting assertion. Does not verify infrastructure.
+Narrative has no byte pair. Supplement compares separate files.
+Amount text is not a digest. Supplement compares one modified copy.
+Issuer token comparison only. Does not establish forgery.
+No original bytes. Supplement creates a first digest without asserting authenticity.
+Parses authorized paths and first-hop amounts. No settlement identifiers for downstream links.
+Masked-token rule abstains. It cannot resolve ownership.
+Filters settled status. No partial settlement or currency conversion.
+Detects a cycle and reads the single stated payment. No allocation of funds.
+Two amount positions determine gross and refund. Multiple refunds unsupported.
+Computes UTC difference and retains offsets. Supports two events.
+Recognizes lack of independent identity evidence. No caller attribution.
+Permission and alternative are explicit phrases. No external retrieval.
+Detects unequal clock strings. Ledger preference is a policy choice.
+Refusal is recognized by phrase and suppresses requests.
+Extracts two named signals. Independence is stipulated.
+One source is assumed from an explicit duplicate statement. No actual hash comparison.
+Shared hosting exception is phrase-driven. No IP ownership check.
+No source messages. Supplemental bilingual dictionary is limited to five concepts.
+Extracts old and corrected recipient. No durable assessment history.
+No original or derivative bytes. Supplement verifies separate references and a declared parent.
+Denial by phrase only. No authenticated file service.
+Parser failure is stated by the fixture. No PDF parser was invoked.
+Two writes against a revision counter. No simultaneous database clients.
+Recognizes low confidence and absent ledger. No OCR extraction.

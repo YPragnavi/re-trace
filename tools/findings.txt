@@ -1,0 +1,106 @@
+Domain presence, basic host syntax and request flag. No redirect expansion or general message classifier.
+Call and secret flags. Claimed role is not extracted or verified.
+Compares supplied intent and actual direction for receipt-to-payment inversion only.
+Source label and signer flag. No application identity or certificate verification.
+Combines dispute and inspection flags without matching ATM, card or event time.
+Remote-control and financial flags. Authorization is not independently checked.
+SIM event, permission and dispute flags. No event timing or telecom source validation.
+Uses supplied official-match flag. No independent directory evidence.
+Compares predecoded payment token and expectation. Does not decode image bytes.
+Combines friend, identity and payment flags without account history.
+USB plus security alert. Exposure triage cannot determine compromise.
+Tests unexpected prize and positive fee. No free-text intent analysis.
+Offer, fee and employer flags. Cannot establish employer legitimacy.
+Checks commission and onward instructions. No observed movement of funds.
+Lender verification is supplied. A fee and label cannot establish fraud.
+Combines benefit, unsolicited and payment flags without verifying sender.
+Checks third-party OTP flags. No detector over arbitrary secret content.
+Uses supplied lender association flag without independently checking app identity.
+Checks two investment terms. No cash-flow or recruitment network model.
+Issuer mismatch is computed. Trusted reference is a fixture assertion.
+Checks fee waiver pretext and credential flag. No independent sender verification.
+Direct owner inequality. No identity normalization or ownership history.
+Header provenance and DNS are unavailable. Reads domain and verification flag.
+Uses channel, profile and payment indicators. No independent account provenance.
+Loan and permission flags. Property records and document bytes absent.
+Preclassified offer, dispute and fee. No extraction from complaint text.
+Preclassified service and payment flags. No provider lookup.
+Service and link flags. Does not independently resolve the payment destination.
+Checks registration fee and agency flags. No entitlement verification.
+Uses a supplied dependency flag. No reconstruction of compensation terms.
+Reads pay-to-unlock flag. No payout ledger or employer history.
+Delivery and dispute indicators. Contradictory delivery evidence now abstains.
+Contextual Wi-Fi indicators only. Neither intrusion nor attribution is proven.
+Compares free offer and charge. No invoice or refund reconciliation.
+Fee request and lender flag. No interest or affordability inference.
+Activation and third-party flags. Official channel requires independent review.
+Reads preclassified limit increase offer. No message analysis.
+Identity solicitation flags. Display suppression is a decision, not a document redactor.
+Supplied verification flag replaces an independent callback lookup.
+Checks recipient-match label. Merchant and routing records are absent.
+Organization presence and recipient verification flag. Registry not consulted.
+Consent mismatch on supplied facility creation. No mandate authentication.
+Threat and lender flags. Supplemental exhibit tests a small keyword vocabulary and hashing.
+Disclosure and dispute flags cannot establish blame or causal sequence.
+Reported sweep plus authorization flag. No account ledger reconciliation.
+Checks unsolicited and link flags. Text urgency and KYC scope are not parsed.
+Government claim and deposit flags. Contract authenticity remains unknown.
+Claim, fee and verification flags. Unknown fee prompts evidence review.
+Role, threat and request flags. No call transcript extraction.
+Host suffix comparison and asserted authentication. No header chain or DNS checks.
+Deception report alongside authentication. Conflicting purchase reports abstain.
+Claim and identity flags. Relationship is not independently established.
+Authorization gate precedes use of supplied registry status. No live registry lookup.
+Direct payee and amount comparison. Assumes canonical currency and payee IDs.
+Compares supplied merchant scope identifiers. Does not verify token issuer.
+Boolean comparison of channel setting and attempt. Effective time is unavailable.
+Strict amount versus configured ceiling. Currency and limit effective dates are assumed.
+Reads a missing-alert indicator. No event join, retry or delivery log.
+Compares ledger and dispense flags. No machine journal verification.
+Same-day clock comparison. Date, time zone and UTC conversion are unavailable.
+Compares record literals and challenges disagreement with the supplied contradiction flag. No human adjudication.
+Checks cash-present field. A missing switch record alone is not evaluated.
+Compares supplied owner identifiers. No verified chain of ownership.
+Region mismatch with asserted overlap. No distance or travel-time computation.
+Settled amount versus available credit and exception flag. Assumes shared unit.
+Matches preclassified activity labels. No dormancy duration model.
+Fixed experimental multiple over supplied counts. No window construction.
+Simple ratio to a supplied median. No dispersion estimate or recalibration.
+Supplied distinct-count ratio. Does not deduplicate raw counterparties.
+Actual ISO calendar subtraction. No timezone or account verification.
+Actual balance delta gated by asserted verification. No ledger reconstruction.
+Authorization gate and supplied registry indication. No independent provenance join.
+Simulation uses a fixed proposal boundary. No payment hold or cancellation side effect.
+Consent and eligibility conditions. No actual authorization service.
+Uses an exceedance flag. No annual aggregation or enforcement.
+Capability simulation only. No external service transition.
+Distinct payer graph. Payer count is not independent victim count.
+Authorized distinct recipient graph. No onward settlement verification.
+Preserves supplied endpoints and checks compatible direction. Limited vocabulary.
+NetworkX articulation points on asserted undirected links. No provenance verification.
+Time ordering and endpoint continuity. Clock times lack dates and fund identity.
+Decimal aggregation restricted to INR and USD. Unknown currency is excluded.
+Computes missing pairs without transitive merging. Direct-support contradiction detection is limited to named endpoints A and C.
+Host normalization preserves path and query. Not full web equivalence.
+Limited Cyrillic lookalike substitution plus IDNA. Incomplete Unicode security analysis.
+Uses supplied ownership periods and reassignment flags. No historical database.
+Consumes a similarity label and recipient comparison. No perceptual hash over image bytes.
+Uses stated prevalence. Does not estimate prevalence or statistical weight.
+Verified bank value takes precedence. The bank provenance is asserted.
+Single parent relationship only. No general dependency DAG or cycle verification.
+Material contradiction blocks ordinal ranking. No calibrated evidence fusion.
+Constructs before and after sets for one observation. No persistent version history.
+Filters discrimination labels and withholds ranking on ties. No quantitative utility model.
+Filters two available and eligible candidates. Priority order is fixed.
+Deduplication flags are supplied. No persisted request registry.
+Ordinal utility and scope ranking. No quantitative privacy-cost model.
+Checks expiry only. Remaining scope checks are explicitly unresolved.
+Real SHA-256 over UTF-8 text. No authorship or intent inference.
+Parses observed custody events and actor. No append-only store or signed provenance.
+Compares supplied reference strings. H1 and H2 are placeholders rather than file digests.
+Redaction uses an existing flag and display allowlist. No OCR or arbitrary credential detector.
+Case and grant simulation. No authenticated principal or actual byte-serving path.
+Tenant equality gate. No production tenant-aware search index.
+Reference existence is supplied. No evidence-store foreign-key lookup.
+Publication disabled. Unknown role blocks internal approval. When role is absent the original internal-lead simulation is retained.
+In-memory registry seeded from replay flags. No durable idempotency across runs.
