@@ -1,0 +1,194 @@
+.guide {
+  position: fixed;
+  inset: 0;
+  background: #f3f6fa;
+  z-index: 1100;
+  display: grid;
+  grid-template-rows: 65px minmax(0, 1fr) 64px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.gbar,
+.gfoot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 25px;
+  background: #0b192c;
+  color: white;
+}
+.gbar b {
+  font-size: 16px;
+}
+.gbar select {
+  width: min(52vw, 700px);
+  margin-right: auto;
+  color: #172b3d;
+  font-size: 14px;
+}
+.gbody {
+  display: grid;
+  grid-template-columns: 220px minmax(350px, 1fr) minmax(290px, 25%);
+  min-height: 0;
+}
+.gbody > *,
+.stage {
+  overflow: auto;
+}
+.gbody nav,
+.gnotes,
+.gfoot {
+  background: white;
+  border: 1px solid #dce4ec;
+  color: #172b3d;
+}
+.gbody nav {
+  padding: 10px;
+}
+.gbody nav button {
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+  gap: 13px;
+}
+.gbody nav h3 {
+  padding: 0 10px 12px;
+}
+.gbody nav button.current {
+  background: #007f86;
+  color: white;
+  border-radius: 4px;
+}
+.gmain,
+.gnotes {
+  padding: 24px;
+}
+.gnotes h2 {
+  padding: 0;
+  font-size: 19px;
+}
+.gnotes p,
+.gmain p {
+  font-size: 13px;
+}
+.gnotes h3 {
+  margin: 20px 0 5px;
+}
+.gnotes details {
+  margin: 14px 0;
+  padding: 7px 0;
+  border-bottom: 1px solid #dce4ec;
+  color: #007f86;
+}
+.gmain section {
+  margin: 18px 0;
+}
+.gmain h1 {
+  font-size: 24px;
+  margin-top: 4px;
+}
+.stage {
+  padding: 8px 12px 20px;
+}
+.stage summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stage summary:before {
+  content: "›";
+  font-size: 18px;
+  color: #007f86;
+}
+.stage details[open] > summary:before {
+  transform: rotate(90deg);
+}
+.stage summary b {
+  min-width: 28%;
+  font-weight: 500;
+}
+.stage summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #3568a8;
+  font:
+    12px "JetBrains Mono",
+    monospace;
+}
+.stage pre {
+  margin: 10px 0;
+}
+.stage .map {
+  height: 320px;
+  background: #f3f6fa;
+}
+.stage button {
+  color: #007f86;
+  text-align: left;
+}
+.stage .picked {
+  border-left: 3px solid #007f86;
+  padding: 12px;
+}
+.chron {
+  margin: 12px 20px;
+  border-left: 2px solid #007f86;
+}
+.chron li {
+  padding: 10px 15px;
+  border-bottom: 1px solid #dce4ec;
+}
+.gfoot progress {
+  flex: 1;
+}
+.gfoot button:disabled {
+  opacity: 0.4;
+}
+.gfoot .primary {
+  border-radius: 5px;
+}
+.workspace .stage details {
+  padding: 8px;
+}
+.workspace .stage {
+  padding: 6px;
+}
+.guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guide select {
+  max-width: 54vw;
+}
+.workspace .tabs button {
+  font-size: 12px;
+}
+.workspace .divider {
+  width: 13px;
+  touch-action: none;
+}
+.workspace .divider:hover {
+  background: #dce4ec;
+}
+
+.calc {
+  display: flex;
+  width: 100%;
+  padding: 14px;
+  background: #f3f6fa;
+  gap: 24px;
+}
+.stage .calc strong {
+  font: 600 21px Inter;
+}
+.gfoot progress {
+  appearance: none;
+}
+.gfoot progress::-webkit-progress-value {
+  background: #007f86;
+}
+.gfoot progress::-webkit-progress-bar {
+  background: #dce4ec;
+}
