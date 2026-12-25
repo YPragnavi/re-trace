@@ -1,0 +1,221 @@
+.raw {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  overflow: auto;
+  background: #f3f6fa;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.rawtop,
+.rhead,
+.rtabs,
+.rbar,
+.rsummary,
+.rpath,
+.rpair,
+.event,
+.rtags,
+.refs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rawtop {
+  padding: 16px 26px;
+  background: #0b192c;
+  color: white;
+}
+.rawtop b {
+  margin-right: auto;
+}
+.rawtop span {
+  font-size: 12px;
+  color: #dce4ec;
+}
+.rawbody {
+  max-width: 1590px;
+  margin: auto;
+  padding: 22px 3%;
+}
+.rhead,
+.rsummary,
+.rbar,
+.raw h2 {
+  justify-content: space-between;
+}
+.rhead button {
+  border-radius: 5px;
+}
+.rtabs {
+  gap: 0;
+  margin-top: 16px;
+  background: white;
+  border: 1px solid #dce4ec;
+}
+.rtabs button,
+.ritem,
+.startempty {
+  padding: 12px 16px;
+}
+.raw button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.raw .ron {
+  background: #14283f;
+  color: white;
+}
+.rsummary {
+  padding: 14px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+.rsummary b {
+  color: #007f86;
+}
+.rcols {
+  display: grid;
+  grid-template-columns: 185px minmax(330px, 1.05fr) minmax(330px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.raw section {
+  margin-top: 10px;
+  padding: 0 18px 20px;
+}
+.rcols section:first-child {
+  padding: 0 0 10px;
+}
+.raw h2 {
+  font-size: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid #dce4ec;
+  margin: 0 0 12px;
+}
+.rcols section:first-child h2 {
+  padding: 15px 12px;
+}
+.raw p {
+  font-size: 13px;
+  margin: 9px 0;
+}
+.ritem,
+.startempty {
+  display: flex;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.startempty,
+.rbar button,
+.raw summary,
+.refs button {
+  color: #007f86;
+}
+.raw input:not([hidden]),
+.raw textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce4ec;
+  background: #f3f6fa;
+  border-radius: 4px;
+  font:
+    13px/1.7 "JetBrains Mono",
+    monospace;
+  margin: 6px 0 14px;
+}
+.raw textarea {
+  min-height: 184px;
+  margin-top: 15px;
+}
+.raw label {
+  font-size: 12px;
+  font-weight: 600;
+}
+.raw img {
+  max-height: 300px;
+  object-fit: contain;
+  margin-top: 10px;
+}
+.raw details {
+  padding: 11px 0;
+}
+.raw summary {
+  font-size: 13px;
+}
+.raw pre {
+  max-height: 430px;
+  overflow: auto;
+}
+.rtags {
+  gap: 6px;
+  margin: 8px 0;
+}
+.rtags span {
+  background: #f3f6fa;
+  padding: 5px 9px;
+  color: #3568a8;
+  border-left: 3px solid #d99a26;
+  font-size: 12px;
+}
+.rfield {
+  display: grid;
+  grid-template-columns: 95px 1fr;
+  padding: 9px 0;
+  border-top: 1px solid #dce4ec;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.rfield b {
+  font-weight: 500;
+  color: #64748b;
+}
+.rpair,
+.event {
+  border-top: 1px solid #dce4ec;
+  padding: 10px 0;
+}
+.rpair details {
+  width: 100%;
+}
+.refs {
+  display: inline-flex;
+  gap: 6px;
+}
+.refs button {
+  font:
+    12px "JetBrains Mono",
+    monospace;
+  padding: 5px;
+  background: #f3f6fa;
+}
+.rpath {
+  margin: 8px 0;
+  color: #64748b;
+}
+.raw h3 {
+  color: #3568a8;
+}
+.rcase {
+  padding: 10px;
+}
+.raw td {
+  font-size: 13px;
+}
+.raw .rpair strong {
+  font-size: 14px;
+}
+.raw .react-flow__node {
+  cursor: pointer;
+}
+@media (max-width: 940px) {
+  .rcols {
+    grid-template-columns: 1fr;
+  }
+  .rcols section:first-child {
+    max-height: 180px;
+  }
+}
