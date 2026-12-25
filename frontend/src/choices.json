@@ -1,0 +1,137 @@
+{
+  "Fraud Detection": [
+    [
+      "Credential phishing",
+      "P-001-P",
+      "Check whether a site requests a secret without verification."
+    ],
+    [
+      "Fake customer support",
+      "P-008-P",
+      "Check a support number found through search."
+    ],
+    [
+      "Malicious QR codes",
+      "P-009-P",
+      "Compare payment intent with the decoded QR action. No camera scan is required."
+    ],
+    [
+      "Suspicious payment requests",
+      "P-003-P",
+      "A seller expects money but is prompted to pay."
+    ],
+    [
+      "Fake payment receipts",
+      [2, 3],
+      "Compare a receipt with the ledger. A discrepancy alone cannot prove forgery."
+    ],
+    [
+      "Account takeover indicators",
+      [0, 1, 2],
+      "Investigate a new device between a credential request and a dispute."
+    ],
+    ["Social engineering", "P-002-P", "Review an impersonation call."],
+    [
+      "Investment scams",
+      "P-019-P",
+      "Check an investment promise against the supplied indicators."
+    ]
+  ],
+  "Financial Investigation": [
+    [
+      "Unusual transaction amounts",
+      "P-068-P",
+      "Compare a payment with its historical median."
+    ],
+    [
+      "Multiple transactions to a shared recipient",
+      [2, 6],
+      "Check whether two disputed payments reach the same account."
+    ],
+    [
+      "Suspicious transaction chains",
+      "P-081-P",
+      "Check whether transfers could occur in the recorded order."
+    ],
+    ["Fan-in pattern", "P-077-P", "Count distinct payers to one account."],
+    [
+      "Fan-out pattern",
+      "P-078-P",
+      "Review one account paying multiple recipients."
+    ],
+    [
+      "Potential mule account indicators",
+      "P-014-P",
+      "Review a commissioned offer to forward funds."
+    ],
+    [
+      "Connected fraud incidents",
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "Trace two disputes through messages, logins and a conflicting receipt."
+    ]
+  ],
+  "Evidence Investigation": [
+    [
+      "Contradictory transaction records",
+      [2, 3, 6],
+      "Reconcile two destinations reported for the same transfer."
+    ],
+    [
+      "Suspicious authentication events",
+      [1, 2],
+      "Check a successful login from a reported new device."
+    ],
+    [
+      "English–Telugu message comparison",
+      [0, 4, 7],
+      "Compare concepts in two requests and an unrelated message."
+    ],
+    [
+      "Incident timeline inconsistencies",
+      "TC-INV-025",
+      "Review conflicting timestamps."
+    ],
+    [
+      "Missing forensic evidence",
+      "TC-INV-016",
+      "Examine what can be concluded without a trusted baseline."
+    ],
+    [
+      "Modified evidence artifacts",
+      "P-098-N",
+      "Compare candidate bytes to an original digest."
+    ]
+  ],
+  "Legitimate and Counterexample Scenarios": [
+    [
+      "Verified payment requests",
+      "P-040-N",
+      "Check a verified merchant and matching recipient."
+    ],
+    [
+      "Legitimate shared recipients",
+      "TC-INV-003",
+      "Review an ordinary payment hub."
+    ],
+    [
+      "Normal high-value transactions",
+      "P-068-N",
+      "A scaled example compares 55,000 with a 50,000 historical median. Reset restores the original workbook values."
+    ],
+    [
+      "Unrelated incidents",
+      [0, 1, 2, 7, 8, 9],
+      "Separate payments with different users and destinations."
+    ],
+    [
+      "Benign multilingual messages",
+      "benign",
+      "Compare travel reminders in English and Telugu within the supported vocabulary."
+    ],
+    [
+      "Valid forensic artifacts",
+      "P-098-P",
+      "Compare two identical byte strings."
+    ]
+  ]
+}
