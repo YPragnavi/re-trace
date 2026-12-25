@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+openpyxl
+pandas
+networkx
+pytest
+httpx
+pydantic>=2
