@@ -1,0 +1,557 @@
+.theatre {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  height: 100dvh;
+  width: 100vw;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #081422;
+  color: white;
+  font:
+    14px/1.45 Inter,
+    sans-serif;
+  overflow: hidden;
+}
+body:has(.theatre[open]) {
+  overflow: hidden;
+}
+.theatre * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.theatre .cinema {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #081422;
+}
+.theatre .theatreHead,
+.theatre .transport,
+.theatre .tabs,
+.theatre .controls,
+.theatre .camera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theatre .transport,
+.theatre .theatreHead {
+  background: #0b192c;
+  border-block: 1px solid #29405a;
+  padding: 10px 18px;
+  flex: none;
+}
+.theatre .theatreHead > div {
+  flex: 1;
+}
+.theatre small,
+.theatre strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #bfcede;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.theatre strong {
+  font-weight: 600;
+  color: white;
+  font-size: 17px;
+}
+.theatre button,
+.theatre select {
+  color: #edf5ff;
+  background: #14283f;
+  border: 1px solid #334d67;
+  border-radius: 7px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  gap: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+.theatre button:hover,
+.theatre [aria-pressed="true"],
+.theatre .hot,
+.theatre .applyBar button {
+  color: white;
+  background: #007f86;
+  border-color: #22d3ee;
+}
+.theatre :focus-visible {
+  outline: 2px solid #22d3ee;
+}
+.theatre button svg {
+  width: 18px;
+  height: 18px;
+}
+.theatre .viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: radial-gradient(ellipse at center, #10263a, #081422 75%);
+}
+.theatre .threeArea {
+  flex: 1;
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.theatre canvas,
+.theatre .overlay {
+  position: absolute;
+  inset: 0;
+}
+.theatre .overlay g,
+.theatre .overlay circle,
+.theatre .bands g,
+.theatre .bands path {
+  cursor: pointer;
+}
+.theatre .pin {
+  display: block;
+  position: absolute;
+  min-height: 27px;
+  height: 27px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 13px;
+  padding: 2px 6px;
+  background: #0b192ced;
+}
+.theatre .pin.hot {
+  background: #fff;
+  color: #081422;
+}
+.theatre .camera {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  gap: 4px;
+}
+.theatre .camera button {
+  padding: 8px;
+}
+.theatre .transport input {
+  flex: 1;
+  accent-color: #22d3ee;
+}
+.theatre .current {
+  max-width: 45%;
+  overflow: hidden;
+}
+.theatre .tabs {
+  flex: none;
+  overflow: auto;
+  padding: 9px;
+  max-width: 100%;
+}
+.theatre .tabs > * {
+  white-space: nowrap;
+  flex: none;
+}
+.theatre h3,
+.theatre p,
+.theatre .caption {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  text-transform: none;
+  color: #bccfe2;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.theatre h3 {
+  font-size: 18px;
+  color: white;
+}
+.theatre .caption,
+.theatre .readout {
+  padding: 10px 18px;
+  text-align: center;
+  background: #14283f;
+  margin: 0;
+  flex: none;
+}
+.theatre .branch,
+.theatre .splitFig,
+.theatre .traceGrid,
+.theatre .laneList {
+  width: min(1180px, 96%);
+  margin: auto;
+  padding: 32px 12px;
+}
+.theatre .branch {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+.theatre .fork {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  gap: 14px;
+  border-top: 2px solid #3568a8;
+  padding-top: 24px;
+  position: relative;
+}
+.theatre .fork:before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  height: 17px;
+  border-left: 2px solid #3568a8;
+}
+.theatre .fork > * {
+  flex: 1 1 200px;
+  position: relative;
+}
+.theatre .fork > *:before {
+  content: "";
+  height: 24px;
+  border-left: 2px solid var(--tone, #3568a8);
+  position: absolute;
+  top: -25px;
+  left: 50%;
+}
+.theatre .tile {
+  width: 100%;
+  padding: 18px;
+  max-width: 510px;
+  justify-content: flex-start;
+  border-left: 4px solid var(--tone);
+  gap: 15px;
+  background: #11263b;
+  overflow-wrap: anywhere;
+}
+.theatre .tile:hover,
+.theatre .tile.hot {
+  border-color: var(--tone);
+  background: #1b3b54;
+}
+.theatre .tile svg {
+  width: 24px;
+  height: 24px;
+  color: var(--tone);
+}
+.theatre .stem {
+  padding: 14px;
+  border-left: 2px dashed #8b5cf6;
+  text-align: left;
+}
+.theatre .stem button {
+  margin: 5px 0;
+}
+.theatre .splitFig,
+.theatre .traceGrid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 1fr 1fr;
+}
+.theatre .traceGrid {
+  grid-template-columns: 1fr 1.5fr;
+}
+.theatre .splitFig button,
+.theatre .traceGrid button {
+  margin: 5px 0;
+  max-width: none;
+}
+.theatre .sourceText {
+  font-size: 18px;
+  line-height: 2.1;
+  padding: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #14283f;
+  border-radius: 8px;
+}
+.theatre mark {
+  cursor: pointer;
+  border-radius: 4px;
+}
+.theatre .laneList > div {
+  display: grid;
+  grid-template-columns: 1fr 24px 1.4fr;
+  align-items: center;
+  padding: 10px;
+  gap: 12px;
+  border-radius: 10px;
+}
+.theatre .selectedLane {
+  background: #24556b;
+}
+.theatre .wide {
+  overflow: auto;
+  margin: auto 0;
+}
+.theatre .bands {
+  width: 100%;
+  min-width: 620px;
+  max-height: 58vh;
+}
+.theatre .veil {
+  position: absolute;
+  inset: 0;
+  background: #08142288;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+}
+.theatre .picker,
+.theatre .evidencePanel {
+  width: min(470px, 100%);
+  padding: 20px;
+  overflow: auto;
+  background: #0b192c;
+  border: 1px solid #334d67;
+  overflow-wrap: anywhere;
+}
+.theatre .picker button {
+  margin: 3px;
+}
+.theatre .evidencePanel > button:first-child {
+  float: right;
+  position: sticky;
+  top: 0;
+}
+.theatre .attr,
+.theatre .editRow {
+  padding: 13px 0;
+  border-bottom: 1px solid #28405a;
+}
+.theatre .attr b {
+  display: block;
+  color: #22d3ee;
+}
+.theatre details {
+  background: #14283f;
+  color: white;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+}
+.theatre summary {
+  color: #22d3ee;
+}
+.theatre pre {
+  background: #081422;
+  color: white;
+}
+.theatre textarea {
+  width: 100%;
+  background: #14283f;
+  color: white;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 16px;
+}
+.theatre .applyBar {
+  background: #0b192c;
+  padding: 12px 0;
+  position: sticky;
+  bottom: 0;
+}
+.theatre .emptyFig {
+  margin: auto;
+  font-size: 18px;
+  padding: 24px;
+}
+@media (max-width: 720px) {
+  .theatre .theatreHead,
+  .theatre .transport {
+    padding: 7px;
+    gap: 5px;
+  }
+  .theatre .theatreHead span {
+    display: none;
+  }
+  .theatre button {
+    padding: 8px 10px;
+  }
+  .theatre strong {
+    font-size: 15px;
+  }
+  .theatre .transport {
+    flex-wrap: wrap;
+  }
+  .theatre .current {
+    max-width: 100%;
+    width: 100%;
+  }
+  .theatre .controls {
+    gap: 3px;
+  }
+  .theatre .splitFig,
+  .theatre .traceGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .theatre .laneList > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .theatre .laneList > div > svg {
+    transform: rotate(90deg);
+    margin: auto;
+  }
+  .theatre .camera {
+    bottom: 6px;
+    right: 5px;
+  }
+  .theatre .pin {
+    font-size: 12px;
+  }
+  .theatre .veil {
+    align-items: flex-end;
+  }
+  .theatre .evidencePanel,
+  .theatre .picker {
+    border-radius: 14px 14px 0 0;
+    max-height: 80dvh;
+  }
+  .theatre .fork {
+    border-top: none;
+    padding: 0;
+    flex-direction: column;
+  }
+  .theatre .fork > * {
+    flex: auto;
+  }
+  .theatre .fork > *:before {
+    display: none;
+  }
+  .theatre .branch {
+    padding-top: 14px;
+  }
+}
+
+.theatre .engineLabel {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-size: 12px;
+  color: #afc5d9;
+  pointer-events: none;
+}
+.theatre .keyLine,
+.theatre .revisionBar,
+.theatre .pathReplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+  color: #bfcede;
+  flex-wrap: wrap;
+}
+.theatre .keyLine span {
+  color: #ff8992;
+}
+.theatre .pathReplay {
+  grid-column: 1/-1;
+}
+.theatre .bigNumber {
+  font-size: 24px;
+  font-weight: 600;
+  padding: 12px 0;
+  color: #22d3ee;
+}
+.theatre .flowDiff {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 20px 10px;
+  background: #14283f;
+  border: 1px solid #3568a8;
+}
+.theatre .immersive .theatreHead small {
+  display: none;
+}
+.theatre .revisionBar {
+  padding: 0;
+}
+.theatre .revisionBar button {
+  padding: 6px 10px;
+  min-height: 35px;
+  font-size: 13px;
+}
+.theatre .fork button[style*="f5bf54"] {
+  border-style: dashed;
+}
+.theatre .fork button[style*="ff687a"] {
+  border-bottom: 2px solid #ff687a;
+}
+@media (max-width: 720px) {
+  .theatre .keyLine {
+    display: block;
+    font-size: 12px;
+    text-align: center;
+  }
+  .theatre .engineLabel {
+    top: 4px;
+    bottom: auto;
+  }
+  .theatre .bands {
+    max-height: none;
+  }
+  .theatre .wide {
+    margin: 0;
+    flex: 1;
+  }
+}
+
+.theatre .editTokens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 0;
+}
+.theatre .editTokens label {
+  color: #bccfe2;
+  display: block;
+}
+.theatre .editTokens input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #14283f;
+  color: white;
+  border: 1px solid #3568a8;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.theatre .editTokens label:first-child {
+  grid-column: 1/-1;
+}
+.theatre .viewport .bands {
+  max-height: 57dvh;
+}
+.theatre .tile small {
+  word-break: break-word;
+}
+@media (max-width: 720px) {
+  .theatre .viewport .bands {
+    max-height: none;
+  }
+}
+
+.theatre canvas { width: 100%; height: 100%; }
