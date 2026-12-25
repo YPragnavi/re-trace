@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>RE:TRACE • Independent implementation review</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#F3F6FA;color:#172B3D;font:14px/1.5 Inter,Segoe UI,sans-serif}header{background:#0B192C;color:white;padding:22px 3%}h1{font-size:21px;margin:0}main{padding:15px 3%}button,select,input{border:1px solid #DCE4EC;background:white;padding:10px 15px;border-radius:4px;margin:4px;color:#14283F;cursor:pointer}.active,button:hover{background:#007F86;color:white}input{width:240px}table{background:white;width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #DCE4EC;text-align:left;padding:11px;vertical-align:top;font-size:13px}th{background:#14283F;color:white;position:sticky;top:0}tr:hover{background:#F3F6FA}td:first-child{white-space:nowrap}dialog{width:min(960px,90vw);border:none;color:#172B3D;padding:24px}dialog::backdrop{background:#0B192C99}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace;background:#F3F6FA;padding:10px}summary{cursor:pointer;color:#007F86;padding:8px}nav{margin:14px 0}#cnt{padding:12px}strong{color:#007F86}</style>
+<header><h1>RE:TRACE &nbsp; / &nbsp; Implementation audit</h1>354 workbook rows · 106 controls and patterns · 36 legacy cases</header>
+<main><p>Open a test ID for its supporting record. Pass refers to the coded assertion only. The original requirement may contain additional narrative conditions. An unchanged local mutation can indicate an ignored field, redundancy or a masked condition.</p>
+<details><summary>Scope, counts and file identity</summary><p>The audit reran handlers with the expected text and scenario replaced, then substituted the other two scenarios’ observations under the same ID for each structured test. Output stability under expectation replacement checks direct data flow. It cannot rule out hardcoding. The implementation limits record the separate source review. A synthetic exhibit never validates a missing original.</p><pre id="stats"></pre></details>
+<nav><button>Test-wise audit</button><button>Algorithm coverage</button><button>Root cause coverage</button></nav><input placeholder="Filter ID, scenario or finding" id="q"><select id="lab"><option value="">All laboratories</option></select><select id="scope"><option value="">All assertion scopes</option></select><span id="cnt"></span><table><thead></thead><tbody></tbody></table></main><dialog><button onclick="this.parentElement.close()">Close</button><div></div></dialog>
+<script>
+const tables=MATRIX_DATA,metrics=SUMMARY_DATA,$=s=>document.querySelector(s),make=(t,v)=>{let el=document.createElement(t);el.textContent=v;return el}
+let view=0
+$('#stats').textContent=JSON.stringify(metrics,null,2)
+for(const l of new Set(tables[0].map(x=>x.Lab)))$('#lab').append(make('option',l))
+for(const s of new Set(tables[0].map(x=>x['Assertion scope'])))$('#scope').append(make('option',s))
+function openRow(i){
+ const el=$('dialog div');el.replaceChildren()
+ for(const [k,v] of Object.entries(tables[view][i])){
+ let d=make('details','');d.open=!['Mutations','Source lines','Sibling swaps'].includes(k)
+ d.append(make('summary',k),make('pre',typeof v==='string'?v:JSON.stringify(v,null,2)));el.append(d)}
+ $('dialog').showModal();$('dialog').scrollTop=0
+}
+function draw(){
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',view===i))
+ const cols=Object.keys(tables[view][0]).slice(0,[8,7,9][view])
+ const h=make('tr','');cols.forEach(c=>h.append(make('th',c)));$('thead').replaceChildren(h)
+ const body=$('tbody');body.replaceChildren()
+ tables[view].forEach((r,i)=>{
+ if($('#lab').value&&r.Lab!==$('#lab').value||$('#scope').value&&tables[0][i]['Assertion scope']!==$('#scope').value||!JSON.stringify(r).toLowerCase().includes($('#q').value.toLowerCase()))return
+ const t=make('tr','');cols.forEach((k,j)=>{let td=make('td',j?r[k]:'');if(!j){const b=make('button',r[k]);b.onclick=()=>openRow(i);td.append(b)}t.append(td)});body.append(t)
+ });$('#cnt').textContent=body.children.length+' of 354 tests'
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{view=i;draw()});$('#q').oninput=$('#lab').onchange=$('#scope').onchange=draw;draw()
+</script></html>
